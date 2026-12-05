@@ -16,8 +16,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 BUILD_DEPENDS=	git:devel/git \
 		glslc:graphics/shaderc \
 		${LOCALBASE}/swift6/usr/local/bin/swift:lang/swift6 \
-		#vulkan-headers>0:graphics/vulkan-headers \
 		${LOCALBASE}/share/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake:graphics/spirv-headers
+		#vulkan-headers>0:graphics/vulkan-headers \
 
 LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf \
 		libFcitx5Core.so:textproc/fcitx5

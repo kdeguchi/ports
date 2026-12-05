@@ -1,0 +1,11 @@
+[
+{ type: install
+  message: <<EOM
+If you are using fcitx5-hazkey, we recommend running
+the following script.
+
+%%PREFIX%%/%%DATADIR%%/hazkey-community-migrate.sh
+
+EOM
+}
+]
