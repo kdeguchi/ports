@@ -1,0 +1,15 @@
+TIMESTAMP = 1796436905
+SHA256 (fcitx5-hazkey-0.2.49-swift-packages.tar.gz) = 81aa1eb76e6b7ac04c0b24ed9d08913a1c9d7117ca17e46426e564e4147d15ef
+SIZE (fcitx5-hazkey-0.2.49-swift-packages.tar.gz) = 331332629
+SHA256 (presire-hazkey-community-0.2.49-v0.2.49-community_GH0.tar.gz) = ab69303b8a1b3ab4b623a501f4558277975f1c0efe8ee5315d4519c12f858cb5
+SIZE (presire-hazkey-community-0.2.49-v0.2.49-community_GH0.tar.gz) = 6898846
+SHA256 (presire-hazkey-address-dictionary-19f0edad1c02e8ab6e41c391a89d301d48657f7f_GH0.tar.gz) = e18e20a8976112b640365095468105e13c7881090287ea756f22049e60194991
+SIZE (presire-hazkey-address-dictionary-19f0edad1c02e8ab6e41c391a89d301d48657f7f_GH0.tar.gz) = 2756049
+SHA256 (presire-hazkey-engineering-dictionary-0ca5e2c4e5ac50c0c4d0c0cd2dd5f7ab14fd3df1_GH0.tar.gz) = a6df75ce9b3257864553532fe48c9b963df95210721775768de4a648d6159fe1
+SIZE (presire-hazkey-engineering-dictionary-0ca5e2c4e5ac50c0c4d0c0cd2dd5f7ab14fd3df1_GH0.tar.gz) = 133280
+SHA256 (azooKey-azooKey_dictionary_storage-b96b78357d5697eea1809850aad0a8032995aa65_GH0.tar.gz) = 19a25e4342a351dc18a712aa777c26aeb92acf2b084854a0292e99930981e906
+SIZE (azooKey-azooKey_dictionary_storage-b96b78357d5697eea1809850aad0a8032995aa65_GH0.tar.gz) = 12451570
+SHA256 (azooKey-azooKey_emoji_dictionary_storage-eb15a8d1ea7c0688932d468024e62aa9c2d961c4_GH0.tar.gz) = ddaab6cedf80d18abd01ed398e47b5ad2f9597cae5f878e1bb906e041ace74fd
+SIZE (azooKey-azooKey_emoji_dictionary_storage-eb15a8d1ea7c0688932d468024e62aa9c2d961c4_GH0.tar.gz) = 965238
+SHA256 (7ka-hiira-llama.cpp-1e148afff8ecbe9d2e861c16e967d84954550e75_GH0.tar.gz) = 0d17077abeaa9affe5499ac86b069ceb4d932b0d8574a800c5f1bc4abe4020cd
+SIZE (7ka-hiira-llama.cpp-1e148afff8ecbe9d2e861c16e967d84954550e75_GH0.tar.gz) = 37430484

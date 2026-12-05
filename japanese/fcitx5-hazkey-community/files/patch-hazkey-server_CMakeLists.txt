@@ -1,0 +1,36 @@
+--- hazkey-server/CMakeLists.txt.orig	2026-11-28 02:42:15 UTC
++++ hazkey-server/CMakeLists.txt
+@@ -31,6 +31,15 @@ set(HAZKEY_SERVER_LIBLLAMA_BINDIR "${CMAKE_BINARY_DIR}
+ # TODO: パスの信頼性を確認する
+ set(HAZKEY_SERVER_LIBLLAMA_BINDIR "${CMAKE_BINARY_DIR}/bin" CACHE PATH "Llama.cpp library directory" )
+ 
++string(TOLOWER ${CMAKE_SYSTEM_NAME} SYSTEM_NAME_LOWER)
++set(FREEBSD_CLANG_21_OR_GREATER FALSE)
++if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
++    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" AND
++       CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL "21.0")
++        set(FREEBSD_CLANG_21_OR_GREATER TRUE)
++    endif()
++endif()
++
+ # --- hazkey-server --- #
+ 
+ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+@@ -73,7 +82,7 @@ if(HAZKEY_SERVER_STATIC_SWIFT_STDLIB AND NOT SWIFT_DYN
+         endif()
+ 
+         if(SWIFT_TARGET_INFO_ERROR)
+-            set(SWIFT_DYNAMIC_LIB_PATH "")
++            set(SWIFT_DYNAMIC_LIB_PATH "${SWIFT_BASE_DIR}/lib/swift/${SYSTEM_NAME_LOWER}")
+             message(WARNING "Failed to detect Swift dynamic library path (${SWIFT_TARGET_INFO_ERROR}). "
+                             "Build may fail due to issue swiftlang/swift#78003.")
+         else()
+@@ -96,6 +105,8 @@ add_custom_target(build_hazkey_server ALL
+         "-DSWIFT_WORK_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+         "-DHAZKEY_SERVER_ZENZAI_TRAIT=${HAZKEY_SERVER_ZENZAI_TRAIT}"
+         "-DLIBLLAMA_DIR=${HAZKEY_SERVER_LIBLLAMA_BINDIR}"
++        "-DCMAKE_SYSTEM_NAME=${CMAKE_SYSTEM_NAME}"
++        "-DFREEBSD_CLANG_21_OR_GREATER=${FREEBSD_CLANG_21_OR_GREATER}"
+         -P "${CMAKE_CURRENT_SOURCE_DIR}/build_swift.cmake"
+     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+     COMMENT "Building hazkey-server"
