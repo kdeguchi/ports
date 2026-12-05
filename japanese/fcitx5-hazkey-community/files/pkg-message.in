@@ -1,10 +1,12 @@
 [
 { type: install
   message: <<EOM
-If you are using fcitx5-hazkey, we recommend running
-the following script.
+Please read the initial instructions provided in
+the following script and follow them accordingly.
+Since this script is designed for Linux, running
+it as-is may be dangerous.
 
-%%PREFIX%%/%%DATADIR%%/hazkey-community-migrate.sh
+%%DATADIR%%/hazkey-community-migrate.sh
 
 EOM
 }

@@ -1,5 +1,5 @@
-PORTNAME=	fcitx5-hazkey
-PKGNAMESUFFIX=	-community
+PORTNAME=	hazkey-community
+PKGNAMEPREFIX=	ja-fcitx5-
 DISTVERSION=	0.2.49
 PORTREVISION=	0
 CATEGORIES=	japanese textproc
@@ -20,6 +20,7 @@ BUILD_DEPENDS=	git:devel/git \
 		#vulkan-headers>0:graphics/vulkan-headers \
 
 LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf \
+		libabsl_base.so:devel/abseil \
 		libFcitx5Core.so:textproc/fcitx5
 		#libvulkan.so:graphics/vulkan-loader \
 
@@ -27,7 +28,6 @@ USES=		cmake gettext-tools gl qt:6
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	presire
-GH_PROJECT=	hazkey-community
 GH_TAGNAME=	v0.2.49-community
 GH_TUPLE=	presire:hazkey-address-dictionary:19f0edad1c02e8ab6e41c391a89d301d48657f7f:hazkey_address_dictionary/hazkey-address-dictionary \
 		presire:hazkey-engineering-dictionary:0ca5e2c4e5ac50c0c4d0c0cd2dd5f7ab14fd3df1:hazkey_engineering_dictionary/hazkey-engineering-dictionary \
@@ -42,6 +42,8 @@ BINARY_ALIAS=	swift=${LOCALBASE}/swift6/usr/local/bin/swift
 
 CMAKE_OFF=	GGML_VULKAN
 
+SUB_FILES=	pkg-message
+
 post-extract:
 	@${MKDIR} ${WRKDIR}/.build/hazkey-server/swift-build
 	@${MV} ${WRKDIR}/swift-packages-cache/* \
@@ -54,13 +56,13 @@ post-patch:
 pre-build:
 	@${FIND} ${WRKSRC} -name '*.orig' -delete
 
-#post-install:
-#	@${RM} ${STAGEDIR}${PREFIX}/bin/hazkey-settings
-#	@${RLN} ${STAGEDIR}${PREFIX}/lib/hazkey/hazkey-settings \
-#		${STAGEDIR}${PREFIX}/bin/hazkey-settings
-#	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/hazkey/hazkey-server \
-#		${STAGEDIR}${PREFIX}/lib/hazkey/libllama/*.so \
-#		${STAGEDIR}${PREFIX}/lib/hazkey/libllama/backends/*.so
+post-install:
+	@${RM} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}-settings
+	@${RLN} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}/${PORTNAME}-settings \
+		${STAGEDIR}${PREFIX}/bin/${PORTNAME}-settings
+	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}/${PORTNAME}-server \
+		${STAGEDIR}${PREFIX}/lib/${PORTNAME}/libllama/*.so \
+		${STAGEDIR}${PREFIX}/lib/${PORTNAME}/libllama/backends/*.so
 
 #
 # target(s) for port maintainer(s)
@@ -73,5 +75,6 @@ make-swift-packages-cache: extract
 		resolve
 	@${TAR} -czf ${WRKDIR}/${PORTNAME}-${DISTVERSION}-swift-packages${EXTRACT_SUFX} \
 		-C ${WRKDIR} swift-packages-cache
+	@${CP} ${WRKDIR}/${PORTNAME}-${DISTVERSION}-swift-packages${EXTRACT_SUFX} ${DISTDIR}
 
 .include <bsd.port.mk>
