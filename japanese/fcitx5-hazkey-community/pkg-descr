@@ -1,4 +1,5 @@
-Japanese input method for fcitx5, powered by azooKey engine.
+A custom extension of the Japanese input method for fcitx5 and IBus,
+powered by the azooKey engine.
 
 asooKey engine is a kana-kanji conversion module written in Swift,
 supporting neural kana-kanji conversion and other cool features.
