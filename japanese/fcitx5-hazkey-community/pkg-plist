@@ -17,6 +17,7 @@ lib/hazkey-community/libllama/backends/libggml-cpu-skylakex.so
 lib/hazkey-community/libllama/backends/libggml-cpu-sse42.so
 lib/hazkey-community/libllama/backends/libggml-cpu-x64.so
 lib/hazkey-community/libllama/backends/libggml-cpu-zen4.so
+lib/hazkey-community/libllama/backends/libggml-vulkan.so
 lib/hazkey-community/libllama/libggml-base.so
 lib/hazkey-community/libllama/libggml-base.so.0
 lib/hazkey-community/libllama/libggml-base.so.0.23.0
