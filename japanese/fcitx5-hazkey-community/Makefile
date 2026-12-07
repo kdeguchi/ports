@@ -78,6 +78,6 @@ make-swift-packages-cache: extract
 
 update-swift-packages-cache: make-swift-packages-cache
 	@${CP} ${WRKDIR}/${PORTNAME}-${DISTVERSION}-swift-packages${EXTRACT_SUFX} ${DISTDIR}
-	${MAKE} makesum
+	@${MAKE} makesum
 
 .include <bsd.port.mk>
