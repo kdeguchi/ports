@@ -15,20 +15,20 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	git:devel/git \
 		glslc:graphics/shaderc \
+		vulkan-headers>0:graphics/vulkan-headers \
 		${LOCALBASE}/swift6/usr/local/bin/swift:lang/swift6 \
 		${LOCALBASE}/share/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake:graphics/spirv-headers
-		#vulkan-headers>0:graphics/vulkan-headers \
 
 LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf \
 		libabsl_base.so:devel/abseil \
+		libvulkan.so:graphics/vulkan-loader \
 		libFcitx5Core.so:textproc/fcitx5
-		#libvulkan.so:graphics/vulkan-loader \
 
 USES=		cmake gettext-tools gl qt:6
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	presire
-GH_TAGNAME=	v0.2.49-community
+GH_TAGNAME=	v${DISTVERSION}-community
 GH_TUPLE=	presire:hazkey-address-dictionary:19f0edad1c02e8ab6e41c391a89d301d48657f7f:hazkey_address_dictionary/hazkey-address-dictionary \
 		presire:hazkey-engineering-dictionary:0ca5e2c4e5ac50c0c4d0c0cd2dd5f7ab14fd3df1:hazkey_engineering_dictionary/hazkey-engineering-dictionary \
 		azooKey:azooKey_dictionary_storage:b96b78357d5697eea1809850aad0a8032995aa65:azooKey_dictionary_storage/hazkey-server/azooKey_dictionary_storage \
@@ -39,8 +39,6 @@ USE_GL=		gl opengl
 USE_QT=		base tools:build
 
 BINARY_ALIAS=	swift=${LOCALBASE}/swift6/usr/local/bin/swift
-
-CMAKE_OFF=	GGML_VULKAN
 
 SUB_FILES=	pkg-message
 

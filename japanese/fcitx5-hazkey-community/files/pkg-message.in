@@ -2,9 +2,7 @@
 { type: install
   message: <<EOM
 Please read the initial instructions provided in
-the following script and follow them accordingly.
-Since this script is designed for Linux, running
-it as-is may be dangerous.
+the following script and run the script.
 
 %%DATADIR%%/hazkey-community-migrate.sh
 
