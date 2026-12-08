@@ -102,4 +102,12 @@ MESON_ARGS+=	-Ddbus_session_bus_listen_address=unix:runtime=yes
 . endif
 .endif
 
+.if defined(USES) && ! ${USES:Mcargo}
+NO_SCCACHE=	yes
+.endif
+
+.if defined(BUILD_DEPENDS) && ! ${BUILD_DEPENDS:M*\:lang/rust}
+NO_SCCACHE=	yes
+.endif
+
 #SCRITPTSDIR=	${OVERLAYS:[1]}/Mk/Scripts
