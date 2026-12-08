@@ -3,10 +3,10 @@ PKGNAMEPREFIX=	ja-fcitx5-
 DISTVERSION=	0.2.50
 PORTREVISION=	0
 CATEGORIES=	japanese textproc
-MASTER_SITES=	LOCAL/tagattie/${PORTNAME}:swiftpackages
+MASTER_SITES=	https://kdeguchi.lsv.jp/download/:swiftpackages
 DISTFILES=	${PORTNAME}-${DISTVERSION}-swift-packages${EXTRACT_SUFX}:swiftpackages
 
-MAINTAINER=	tagattie@FreeBSD.org
+MAINTAINER=	kdeguchi@sz.tokoha-u.ac.jp
 COMMENT=	Custom extenstion of Hazkey input method for fcitx5
 WWW=		https://github.com/presire/hazkey-community
 
