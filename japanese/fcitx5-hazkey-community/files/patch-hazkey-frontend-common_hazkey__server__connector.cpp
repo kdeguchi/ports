@@ -1,4 +1,4 @@
---- hazkey-frontend-common/hazkey_server_connector.cpp.orig	2026-11-28 02:42:15 UTC
+--- hazkey-frontend-common/hazkey_server_connector.cpp.orig	2026-12-07 10:36:27 UTC
 +++ hazkey-frontend-common/hazkey_server_connector.cpp
 @@ -33,6 +33,8 @@
  #include "config.pb.h"
@@ -9,7 +9,7 @@
  // 通信層のログは注入されたフロントエンドのログ出力先へ送る
  // 既定の出力先は何も行わず、ストリーム形式は従来のFCITXマクロと同じ
  #define HAZKEY_LOG_DEBUG() \
-@@ -371,13 +373,13 @@ bool peerUidMatches(int fd) {
+@@ -373,13 +375,13 @@ bool peerUidMatches(int fd) {
  
  /** @brief 接続先ソケットの所有者UIDが現在のユーザかを検証する */
  bool peerUidMatches(int fd) {

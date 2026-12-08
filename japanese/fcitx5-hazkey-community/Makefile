@@ -1,6 +1,6 @@
 PORTNAME=	hazkey-community
 PKGNAMEPREFIX=	ja-fcitx5-
-DISTVERSION=	0.2.49
+DISTVERSION=	0.2.50
 PORTREVISION=	0
 CATEGORIES=	japanese textproc
 MASTER_SITES=	LOCAL/tagattie/${PORTNAME}:swiftpackages
@@ -33,7 +33,7 @@ GH_TUPLE=	presire:hazkey-address-dictionary:19f0edad1c02e8ab6e41c391a89d301d4865
 		presire:hazkey-engineering-dictionary:0ca5e2c4e5ac50c0c4d0c0cd2dd5f7ab14fd3df1:hazkey_engineering_dictionary/hazkey-engineering-dictionary \
 		azooKey:azooKey_dictionary_storage:b96b78357d5697eea1809850aad0a8032995aa65:azooKey_dictionary_storage/hazkey-server/azooKey_dictionary_storage \
 		azooKey:azooKey_emoji_dictionary_storage:eb15a8d1ea7c0688932d468024e62aa9c2d961c4:azooKey_emoji_dictionary_storage/hazkey-server/azooKey_emoji_dictionary_storage \
-		7ka-hiira:llama.cpp:1e148afff8ecbe9d2e861c16e967d84954550e75:llama_cpp/hazkey-server/llama.cpp
+		7ka-hiira:llama.cpp:6fa18daed86f8fcb5ec5dcce734867a79b4f5ea4:llama_cpp/hazkey-server/llama.cpp
 
 USE_GL=		gl opengl
 USE_QT=		base tools:build
@@ -48,7 +48,7 @@ post-extract:
 		${WRKDIR}/.build/hazkey-server/swift-build
 
 post-patch:
-	@${REINPLACE_CMD} -E 's/os\(Windows\) \|\| os\(Linux\)/& || os(FreeBSD)/' \
+	@${REINPLACE_CMD} -E 's/os\(Linux\) \|\| os\(Windows\)/& || os(FreeBSD)/' \
 		${WRKDIR}/.build/hazkey-server/swift-build/checkouts/AzooKeyKanaKanjiConverter/Package.swift
 
 pre-build:
