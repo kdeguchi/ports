@@ -1,6 +1,6 @@
 PORTNAME=	hazkey-community
 PKGNAMEPREFIX=	ja-fcitx5-
-DISTVERSION=	0.2.50
+DISTVERSION=	0.2.51
 PORTREVISION=	0
 CATEGORIES=	japanese textproc
 MASTER_SITES=	https://kdeguchi.lsv.jp/download/:swiftpackages
@@ -29,11 +29,11 @@ USES=		cmake gettext-tools gl qt:6
 USE_GITHUB=	yes
 GH_ACCOUNT=	presire
 GH_TAGNAME=	v${DISTVERSION}-community
-GH_TUPLE=	presire:hazkey-address-dictionary:19f0edad1c02e8ab6e41c391a89d301d48657f7f:hazkey_address_dictionary/hazkey-address-dictionary \
-		presire:hazkey-engineering-dictionary:0ca5e2c4e5ac50c0c4d0c0cd2dd5f7ab14fd3df1:hazkey_engineering_dictionary/hazkey-engineering-dictionary \
+GH_TUPLE=	presire:hazkey-address-dictionary:000d837e040dfa00ddc2e0a0007e9b25f0818665:hazkey_address_dictionary/hazkey-address-dictionary \
+		presire:hazkey-engineering-dictionary:0026dfd56692c26d2c46e7c5058c4d803972d420:hazkey_engineering_dictionary/hazkey-engineering-dictionary \
 		azooKey:azooKey_dictionary_storage:b96b78357d5697eea1809850aad0a8032995aa65:azooKey_dictionary_storage/hazkey-server/azooKey_dictionary_storage \
 		azooKey:azooKey_emoji_dictionary_storage:eb15a8d1ea7c0688932d468024e62aa9c2d961c4:azooKey_emoji_dictionary_storage/hazkey-server/azooKey_emoji_dictionary_storage \
-		7ka-hiira:llama.cpp:6fa18daed86f8fcb5ec5dcce734867a79b4f5ea4:llama_cpp/hazkey-server/llama.cpp
+		7ka-hiira:llama.cpp:c9984071a7545b8c9bd1696877ef3acb9ac97b66:llama_cpp/hazkey-server/llama.cpp
 
 USE_GL=		gl opengl
 USE_QT=		base tools:build
