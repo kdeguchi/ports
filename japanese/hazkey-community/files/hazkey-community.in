@@ -41,7 +41,7 @@ stop_cmd() {
     rc=$?
     case $rc in
     0) ;;
-    1) return 1 ;;
+    1) return 0 ;;
     *)
       echo 'Cannot check hazkey-community-server status.' >&2
       return 1 ;;
