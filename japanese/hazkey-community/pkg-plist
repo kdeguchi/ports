@@ -1,6 +1,6 @@
 bin/hazkey-community-server
 bin/hazkey-community-settings
-lib/fcitx5/fcitx5-hazkey-community.so
+%%FCITX5%%lib/fcitx5/fcitx5-hazkey-community.so
 lib/hazkey-community/hazkey-community-server
 lib/hazkey-community/hazkey-community-settings
 lib/hazkey-community/libllama/backends/libggml-cpu-alderlake.so
@@ -27,9 +27,10 @@ lib/hazkey-community/libllama/libggml.so.1.2.0
 lib/hazkey-community/libllama/libllama.so
 lib/hazkey-community/libllama/libllama.so.1
 lib/hazkey-community/libllama/libllama.so.1.1.1
+%%IBUS%%libexec/ibus-hazkey-community/ibus-engine-hazkey-community
 share/applications/hazkey-community-settings.desktop
-share/fcitx5/addon/hazkey-community.conf
-share/fcitx5/inputmethod/hazkey-community.conf
+%%FCITX5%%share/fcitx5/addon/hazkey-community.conf
+%%FCITX5%%share/fcitx5/inputmethod/hazkey-community.conf
 %%DATADIR%%/AddressDictionary/louds/[30A2].louds
 %%DATADIR%%/AddressDictionary/louds/[30A2].loudschars2
 %%DATADIR%%/AddressDictionary/louds/[30A2]0.loudstxt3
@@ -4142,11 +4143,13 @@ share/fcitx5/inputmethod/hazkey-community.conf
 %%DATADIR%%/ThirdPartyLicenses/swift-tokenizers-LICENSE.txt
 %%DATADIR%%/emoji_all_E17.0.txt
 %%DATADIR%%/hazkey-community-migrate.sh
+%%IBUS%%share/ibus/component/ibus-hazkey-community.xml
 share/icons/hicolor/24x24/apps/hazkey-community.png
 share/icons/hicolor/256x256/apps/hazkey-community.png
 share/icons/hicolor/32x32/apps/hazkey-community.png
 share/icons/hicolor/48x48/apps/hazkey-community.png
 share/icons/hicolor/512x512/apps/hazkey-community.png
 share/icons/hicolor/scalable/apps/hazkey-community.svg
-share/locale/ja/LC_MESSAGES/fcitx5-hazkey-community.mo
-share/metainfo/org.fcitx.Fcitx5.Addon.HazkeyCommunity.metainfo.xml
+%%FCITX5%%share/locale/ja/LC_MESSAGES/fcitx5-hazkey-community.mo
+%%IBUS%%share/locale/ja/LC_MESSAGES/ibus-hazkey-community.mo
+%%FCITX5%%share/metainfo/org.fcitx.Fcitx5.Addon.HazkeyCommunity.metainfo.xml

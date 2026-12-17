@@ -1,5 +1,4 @@
 PORTNAME=	hazkey-community
-PKGNAMEPREFIX=	ja-fcitx5-
 DISTVERSION=	0.2.51
 PORTREVISION=	0
 CATEGORIES=	japanese textproc
@@ -7,7 +6,7 @@ MASTER_SITES=	https://kdeguchi.lsv.jp/download/:swiftpackages
 DISTFILES=	${PORTNAME}-${DISTVERSION}-swift-packages${EXTRACT_SUFX}:swiftpackages
 
 MAINTAINER=	kdeguchi@sz.tokoha-u.ac.jp
-COMMENT=	Custom extenstion of Hazkey input method for fcitx5
+COMMENT=	Custom extenstion of Hazkey input method for Fcitx5 and IBus
 WWW=		https://github.com/presire/hazkey-community
 
 LICENSE=	MIT
@@ -15,14 +14,30 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	git:devel/git \
 		glslc:graphics/shaderc \
-		vulkan-headers>0:graphics/vulkan-headers \
 		${LOCALBASE}/swift6/usr/local/bin/swift:lang/swift6 \
 		${LOCALBASE}/share/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake:graphics/spirv-headers
 
 LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf \
 		libabsl_base.so:devel/abseil \
-		libvulkan.so:graphics/vulkan-loader \
-		libFcitx5Core.so:textproc/fcitx5
+
+OPTIONS_DEFINE=	VULKAN
+OPTIONS_MULTI=	IME
+OPTIONS_MULTI_IME=	FCITX5 IBUS
+OPTIOND_DEFAULT=	FCITX5 VULKAN
+OPTIONS_SUB=	yes
+
+FCITX5_DESC=	Support Fcitx5
+IBUS_DESC=	Support IBUS
+
+FCITX5_CMAKE_BOOL=	ENABLE_FCITX5
+FCITX5_LIB_DEPENDS=	libFcitx5Core.so:textproc/fcitx5
+
+IBUS_CMAKE_BOOL=	ENABLE_IBUS
+IBUS_LIB_DEPENDS=	libibus-1.0.so:textproc/ibus
+
+VULKAN_CMAKE_BOOL=	GGML_VULKAN
+VULKAN_BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers
+VULKAN_LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
 
 USES=		cmake gettext-tools gl qt:6
 
@@ -41,6 +56,16 @@ USE_QT=		base tools:build
 BINARY_ALIAS=	swift=${LOCALBASE}/swift6/usr/local/bin/swift
 
 SUB_FILES=	pkg-message
+
+.include <bsd.port.options.mk>
+
+.if ${PORT_OPTIONS:MFCITX5} && ${PORT_OPTIONS:MIBUS}
+PKGNAMEPREFIX:=	${PKGNAMEPREFIX:C/ja-/ja-fcitx5+ibus-/}
+.elif ${PORT_OPTIONS:MFCITX5}
+PKGNAMEPREFIX:=	${PKGNAMEPREFIX:C/ja-/ja-fcitx5-/}
+.elif ${PORT_OPTIONS:MIBUS}
+PKGNAMEPREFIX:=	${PKGNAMEPREFIX:C/ja-/ja-ibus-/}
+.endif
 
 post-extract:
 	@${MKDIR} ${WRKDIR}/.build/hazkey-server/swift-build
