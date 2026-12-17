@@ -6,40 +6,68 @@ MASTER_SITES=	https://kdeguchi.lsv.jp/download/:swiftpackages
 DISTFILES=	${PORTNAME}-${DISTVERSION}-swift-packages${EXTRACT_SUFX}:swiftpackages
 
 MAINTAINER=	kdeguchi@sz.tokoha-u.ac.jp
-COMMENT=	Custom extenstion of Hazkey input method for Fcitx5 and IBus
+COMMENT?=	Custom extenstion of Hazkey input method
 WWW=		https://github.com/presire/hazkey-community
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE
+
+BUILD_HC_LIST?=	hazkey_community
 
 BUILD_DEPENDS=	git:devel/git \
 		glslc:graphics/shaderc \
 		${LOCALBASE}/swift6/usr/local/bin/swift:lang/swift6 \
 		${LOCALBASE}/share/cmake/SPIRV-Headers/SPIRV-HeadersConfig.cmake:graphics/spirv-headers
 
-LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf \
-		libabsl_base.so:devel/abseil \
+LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf
+
+.if ${BUILD_HC_LIST:Mhazkey_community} == "hazkey_community"
+
+LIB_DEPENDS+=	libabsl_base.so:devel/abseil
+
+USES=		cmake gl qt:6
+
+USE_GL=		gl opengl
+USE_QT=		base tools:build
 
 OPTIONS_DEFINE=	VULKAN
-OPTIONS_MULTI=	IME
-OPTIONS_MULTI_IME=	FCITX5 IBUS
-OPTIOND_DEFAULT=	FCITX5 VULKAN
+OPTIOND_DEFAULT=	VULKAN
 OPTIONS_SUB=	yes
-
-FCITX5_DESC=	Support Fcitx5
-IBUS_DESC=	Support IBUS
-
-FCITX5_CMAKE_BOOL=	ENABLE_FCITX5
-FCITX5_LIB_DEPENDS=	libFcitx5Core.so:textproc/fcitx5
-
-IBUS_CMAKE_BOOL=	ENABLE_IBUS
-IBUS_LIB_DEPENDS=	libibus-1.0.so:textproc/ibus
 
 VULKAN_CMAKE_BOOL=	GGML_VULKAN
 VULKAN_BUILD_DEPENDS=	vulkan-headers>0:graphics/vulkan-headers
 VULKAN_LIB_DEPENDS=	libvulkan.so:graphics/vulkan-loader
 
-USES=		cmake gettext-tools gl qt:6
+CMAKE_OFF=	ENABLE_FCITX5 ENABLE_IBUS
+
+SUB_FILES=	pkg-message hazkey-community
+
+.elif ${BUILD_HC_LIST:Mfcitx5} == "fcitx5"
+
+LIB_DEPENDS+=	libFcitx5Core.so:textproc/fcitx5
+
+USES=		cmake gettext-tools
+
+CMAKE_ON=	ENABLE_FCITX5
+CMAKE_OFF=	ENABLE_IBUS
+
+CMAKE_SOURCE_PATH=	${WRKSRC}/fcitx5-hazkey
+
+.elif ${BUILD_HC_LIST:Mibus} == "ibus"
+
+LIB_DEPENDS+=	libabsl_base.so:devel/abseil \
+		libibus-1.0.so:textproc/ibus
+
+USES=		cmake gettext-tools gnome
+
+USE_GNOME=	glib20
+
+CMAKE_ON=	ENABLE_IBUS
+CMAKE_OFF=	ENABLE_FCITX5
+
+CMAKE_SOURCE_PATH=	${WRKSRC}/ibus-hazkey
+
+.endif
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	presire
@@ -50,22 +78,7 @@ GH_TUPLE=	presire:hazkey-address-dictionary:000d837e040dfa00ddc2e0a0007e9b25f081
 		azooKey:azooKey_emoji_dictionary_storage:eb15a8d1ea7c0688932d468024e62aa9c2d961c4:azooKey_emoji_dictionary_storage/hazkey-server/azooKey_emoji_dictionary_storage \
 		7ka-hiira:llama.cpp:c9984071a7545b8c9bd1696877ef3acb9ac97b66:llama_cpp/hazkey-server/llama.cpp
 
-USE_GL=		gl opengl
-USE_QT=		base tools:build
-
 BINARY_ALIAS=	swift=${LOCALBASE}/swift6/usr/local/bin/swift
-
-SUB_FILES=	pkg-message hazkey-community
-
-.include <bsd.port.options.mk>
-
-.if ${PORT_OPTIONS:MFCITX5} && ${PORT_OPTIONS:MIBUS}
-PKGNAMEPREFIX:=	${PKGNAMEPREFIX:C/ja-/ja-fcitx5+ibus-/}
-.elif ${PORT_OPTIONS:MFCITX5}
-PKGNAMEPREFIX:=	${PKGNAMEPREFIX:C/ja-/ja-fcitx5-/}
-.elif ${PORT_OPTIONS:MIBUS}
-PKGNAMEPREFIX:=	${PKGNAMEPREFIX:C/ja-/ja-ibus-/}
-.endif
 
 post-extract:
 	@${MKDIR} ${WRKDIR}/.build/hazkey-server/swift-build
@@ -79,6 +92,7 @@ post-patch:
 pre-build:
 	@${FIND} ${WRKSRC} -name '*.orig' -delete
 
+.if ${BUILD_HC_LIST:Mhazkey_community} == "hazkey_community"
 post-install:
 	@${RM} ${STAGEDIR}${PREFIX}/bin/${PORTNAME}-settings
 	@${RLN} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}/${PORTNAME}-settings \
@@ -87,6 +101,7 @@ post-install:
 		${STAGEDIR}${PREFIX}/lib/${PORTNAME}/libllama/*.so \
 		${STAGEDIR}${PREFIX}/lib/${PORTNAME}/libllama/backends/*.so
 	${INSTALL_SCRIPT} ${WRKDIR}/hazkey-community ${STAGEDIR}${PREFIX}/bin
+.endif
 
 #
 # target(s) for port maintainer(s)

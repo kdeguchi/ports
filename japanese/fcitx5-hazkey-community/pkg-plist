@@ -1,0 +1,5 @@
+lib/fcitx5/fcitx5-hazkey-community.so
+share/fcitx5/addon/hazkey-community.conf
+share/fcitx5/inputmethod/hazkey-community.conf
+share/locale/ja/LC_MESSAGES/fcitx5-hazkey-community.mo
+share/metainfo/org.fcitx.Fcitx5.Addon.HazkeyCommunity.metainfo.xml

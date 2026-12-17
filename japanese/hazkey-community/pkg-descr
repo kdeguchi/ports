@@ -1,4 +1,4 @@
-A custom extension of the Japanese input method for fcitx5 and IBus,
+A custom extension of the Japanese input method for Fcitx5 and IBus,
 powered by the azooKey engine.
 
 asooKey engine is a kana-kanji conversion module written in Swift,
