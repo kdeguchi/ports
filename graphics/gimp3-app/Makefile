@@ -1,6 +1,5 @@
 PORTNAME=	gimp
-DISTVERSION=	3.2.6
-PORTREVISION=	2
+DISTVERSION=	3.2.8
 CATEGORIES?=	graphics gnome
 MASTER_SITES=	GIMP/gimp/v${PORTVERSION:R}
 PKGNAMESUFFIX=	3-app
@@ -70,17 +69,16 @@ CONFLICTS_INSTALL=	gimp-app
 
 BINARY_ALIAS=	python3=${PYTHON_CMD}
 INSTALL_TARGET=	install-strip
+#CONFIGURE_SHELL=	${LOCALBASE}/bin/bash
+#MAKE_SHELL=		${LOCALBASE}/bin/bash
 
-MESON_ARGS=	-Dappdata-test=disabled \
-		-Dheadless-tests=disabled \
-		-Dicc-directory=${LOCALBASE}/share/color/icc \
-		-Dilbm=disabled \
-		-Dfits=disabled
+MESON_ARGS+=	-Dicc-directory=${LOCALBASE}/share/color/icc
+MESON_DISABLED=	appdata-test \
+		headless-tests
+MESON_ENABLED=	cairo-pdf
 
-OPTIONS_DEFINE?=	AALIB BASH CFITSIO DOCS GHOSTSCRIPT HEIF HELP JS JXL LIBMNG \
-		OPENJPEG VALA WMF
-OPTIONS_DEFAULT?=	AALIB BASH CFITSIO DOCS GHOSTSCRIPT HEIF JS JXL LUA \
-		OPENJPEG VALA WMF
+OPTIONS_DEFINE?=	AALIB DOCS GHOSTSCRIPT HEIF HELP OPENJPEG JS JXL LIBMNG WMF DOCS VALA CFITSIO BASH
+OPTIONS_DEFAULT?=	AALIB DOCS GHOSTSCRIPT HEIF JS JXL WMF DOCS VALA LUA CFITSIO BAS
 OPTIONS_SINGLE=		SCRIPTS
 OPTIONS_SINGLE_SCRIPTS=	LUA LUAJIT LUA_NONE
 OPTIONS_SUB=	yes
@@ -110,17 +108,6 @@ LIBMNG_BROKEN=		require rewrired mng port
 LIBMNG_LIB_DEPENDS=	libmng.so:graphics/libmng
 LIBMNG_MESON_ENABLED=	mng
 
-LUA_USES=		lua:51
-LUA_BUILD_DEPENDS=	${LUA_REFMODLIBDIR}/lgi/corelgilua${LUA_VER_STR}.so:devel/lua-lgi@${LUA_FLAVOR}
-LUA_RUN_DEPENDS=	${LUA_REFMODLIBDIR}/lgi/corelgilua${LUA_VER_STR}.so:devel/lua-lgi@${LUA_FLAVOR}
-
-LUAJIT_DESC?=		Lua scripting language support via Luajit
-LUAJIT_USES=		luajit
-LUAJIT_BROKEN=		LuaJIT cannot use devel/lua-lgi module yet
-
-LUA_NONE_DESC?=		Disable Lua scripting language support
-LUA_NONE_MESON_FALSE=	lua
-
 OPENJPEG_LIB_DEPENDS=	libopenjp2.so:graphics/openjpeg
 OPENJPEG_MESON_ENABLED=	jpeg2000
 
@@ -136,9 +123,23 @@ JS_LIB_DEPENDS=		libgjs.so:lang/gjs
 JS_RUN_DEPENDS=		gjs-console:lang/gjs
 JS_MESON_ENABLED=	javascript
 
+DOCS_BUILD_DEPENDS=	gi-docgen:textproc/py-gi-docgen
+DOCS_MESON_ENABLED=	gi-docgen
+
 VALA_DESC=		Build VAPI and Vala plugins
 VALA_USES=		vala:build
 VALA_MESON_ENABLED=	vala
+
+LUA_USES=		lua:51
+LUA_BUILD_DEPENDS=	${LUA_REFMODLIBDIR}/lgi/corelgilua${LUA_VER_STR}.so:devel/lua-lgi@${LUA_FLAVOR}
+LUA_RUN_DEPENDS=	${LUA_REFMODLIBDIR}/lgi/corelgilua${LUA_VER_STR}.so:devel/lua-lgi@${LUA_FLAVOR}
+
+LUAJIT_DESC?=		Lua scripting language support via Luajit
+LUAJIT_USES=		luajit
+LUAJIT_BROKEN=		LuaJIT cannot use devel/lua-lgi module yet
+
+LUA_NONE_DESC?=		Disable Lua scripting language support
+LUA_NONE_MESON_FALSE=	lua
 
 LIBS+=		-lexecinfo -lm
 CPE_PRODUCT=	gimp
@@ -153,7 +154,7 @@ SHEBANG_LANG+=	gjs
 
 PLIST_SUB+=	BINVER=${PORTVERSION:R:R} ABIVER=${PORTVERSION:R} APIVER=${PORTVERSION:R:R}.0 SHLIBVER=0.${PORTVERSION:R:E}0${PORTVERSION:E}.0
 #PLIST_SUB+=	BINVER=${PORTVERSION:R:R} ABIVER=${PORTVERSION:R} SHLIBVER=${PORTVERSION:R:E}.${PORTVERSION:E}.${PORTVERSION:R:E}
-#PLIST_SUB+=	BINVER=3 ABIVER=3.2 APIVER=3.0 SHLIBVER=0.204.0
+#PLIST_SUB+=	BINVER=3 ABIVER=3.2 APIVER=3.0 SHLIBVER=0.206.2
 
 .include <bsd.port.options.mk>
 
@@ -164,8 +165,11 @@ PLIST_SUB+=	LUASCRIPTS="@comment "
 .endif
 
 .if !exists(/usr/include/omp.h)
-MESON_ARGS+=	-Dopenmp=disabled
+MESON_DISABLED=	openmp
+.else
+MESON_ENABLED=	openmp
 .endif
+
 
 #post-patch:
 #.for s in 16 22 24 32 48 64 256
