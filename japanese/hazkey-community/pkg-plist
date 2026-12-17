@@ -1,3 +1,4 @@
+bin/hazkey-community
 bin/hazkey-community-server
 bin/hazkey-community-settings
 %%FCITX5%%lib/fcitx5/fcitx5-hazkey-community.so

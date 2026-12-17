@@ -55,7 +55,7 @@ USE_QT=		base tools:build
 
 BINARY_ALIAS=	swift=${LOCALBASE}/swift6/usr/local/bin/swift
 
-SUB_FILES=	pkg-message
+SUB_FILES=	pkg-message hazkey-community
 
 .include <bsd.port.options.mk>
 
@@ -86,6 +86,7 @@ post-install:
 	@${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/${PORTNAME}/${PORTNAME}-server \
 		${STAGEDIR}${PREFIX}/lib/${PORTNAME}/libllama/*.so \
 		${STAGEDIR}${PREFIX}/lib/${PORTNAME}/libllama/backends/*.so
+	${INSTALL_SCRIPT} ${WRKDIR}/hazkey-community ${STAGEDIR}${PREFIX}/bin
 
 #
 # target(s) for port maintainer(s)
