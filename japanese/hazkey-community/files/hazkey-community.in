@@ -18,13 +18,10 @@ start_cmd() {
   case $rc in
   0)
     printf 'hazkey-community-server is already running (PID: %s).\n' "${pids}" >&2
-    return 1
-  ;;
-  1)
-  ;;
+    return 1 ;;
+  1) ;;
   *)
-    echo 'Cannot check hazkey-community-server status.' >&2
-  ;;
+    echo 'Cannot check hazkey-community-server status.' >&2 ;;
   esac
   daemon -c -f -p "${PIDFILE}" %%PREFIX%%/bin/hazkey-community-server
 }
@@ -33,26 +30,21 @@ stop_cmd() {
   pkill -TERM -u ${_UID} -f hazkey-community-server
   rc=$?
   case $rc in
-  0|1)
-  ;;
+  0|1) ;;
   *)
     echo 'Cannot stop hazkey-community-server' >&2
-    return 1
-  ;;
+    return 1 ;;
+  esac
   attempt=0
   while :; do
     pids=$(server_pids)
     rc=$?
     case $rc in
-    0)
-    ;;
-    1)
-      return 1
-    ;;
+    0) ;;
+    1) return 1 ;;
     *)
       echo 'Cannot check hazkey-community-server status.' >&2
-      return 1
-    ;;
+      return 1 ;;
     esac
     if [ "$attempt" -ge 10 ]; then
       printf 'hazkey-community-server did not stop (PID: %s).\n' "${pids}" >&2
@@ -64,20 +56,14 @@ stop_cmd() {
 }
 
 case $1 in
-start)
-  start_cmd
-;;
+start) start_cmd ;;
 forcestart|restart)
   stop_cmd || exit 1
-  start_cmd
+  start_cmd ;;
 stop|forcestop)
-  stop_cmd
-;;
-status)
-  server_pids
-;;
+  stop_cmd ;;
+status) server_pids ;;
 *)
   echo "$0 [start|stop|restart|forcestart|forcestop|status]" >&2
-  exit 1
-;;
+  exit 1 ;;
 esac
