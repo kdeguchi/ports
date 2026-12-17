@@ -9,7 +9,7 @@ else
 fi
 
 server_pids() {
-  pgrep -u  ${_UID} -f hazkey-community-server
+  pgrep -u  ${_UID} -x hazkey-community-se
 }
 
 start_cmd() {
@@ -27,7 +27,7 @@ start_cmd() {
 }
 
 stop_cmd() {
-  pkill -TERM -u ${_UID} -f hazkey-community-server
+  pkill -TERM -u ${_UID} -x hazkey-community-se
   rc=$?
   case $rc in
   0|1) ;;
