@@ -45,6 +45,7 @@ SUB_FILES=	pkg-message hazkey-community
 .elif ${BUILD_HC_LIST:Mfcitx5} == "fcitx5"
 
 LIB_DEPENDS+=	libFcitx5Core.so:textproc/fcitx5
+RUN_DEPENDS+=	hazkey-community-server:japanese/hazkey-community
 
 USES=		cmake gettext-tools
 
@@ -57,6 +58,7 @@ CMAKE_SOURCE_PATH=	${WRKSRC}/fcitx5-hazkey
 
 LIB_DEPENDS+=	libabsl_base.so:devel/abseil \
 		libibus-1.0.so:textproc/ibus
+RUN_DEPENDS+=	hazkey-community-server:japanese/hazkey-community
 
 USES=		cmake gettext-tools gnome
 
