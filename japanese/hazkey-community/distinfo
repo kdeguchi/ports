@@ -1,8 +1,8 @@
-TIMESTAMP = 1797539645
-SHA256 (hazkey-community-0.2.52-swift-packages.tar.gz) = bcaecfc5f9e0e63b9aafe2bfe8360abf9faf309689548d55c214626c93f4fd3a
-SIZE (hazkey-community-0.2.52-swift-packages.tar.gz) = 270607633
-SHA256 (presire-hazkey-community-0.2.52-v0.2.52-community_GH0.tar.gz) = b804d036a9c4d18afca8984ee625c59119926df95e26ab678d5782f38f32daa2
-SIZE (presire-hazkey-community-0.2.52-v0.2.52-community_GH0.tar.gz) = 25480991
+TIMESTAMP = 1797842002
+SHA256 (hazkey-community-0.2.53-swift-packages.tar.gz) = d124514a371570519e6b249d810c6b919372d56459b54d1f83ca8eb21d6ad1ba
+SIZE (hazkey-community-0.2.53-swift-packages.tar.gz) = 271127737
+SHA256 (presire-hazkey-community-0.2.53-v0.2.53-community_GH0.tar.gz) = 3d571c8c6a1adc2452d11b579a379ef486c13004ffcf208531c910febd1b5e03
+SIZE (presire-hazkey-community-0.2.53-v0.2.53-community_GH0.tar.gz) = 25806961
 SHA256 (presire-hazkey-address-dictionary-000d837e040dfa00ddc2e0a0007e9b25f0818665_GH0.tar.gz) = 6b68777539fb8f39e1d010cce397ca4c9d01ba1d6df7111edad98918f31cce0d
 SIZE (presire-hazkey-address-dictionary-000d837e040dfa00ddc2e0a0007e9b25f0818665_GH0.tar.gz) = 2757895
 SHA256 (presire-hazkey-engineering-dictionary-0026dfd56692c26d2c46e7c5058c4d803972d420_GH0.tar.gz) = 702355f1d2d03d886d34469868e30f5cb0c8e0ba5e4e50617e3c393c909ef16f
@@ -11,5 +11,5 @@ SHA256 (azooKey-azooKey_dictionary_storage-b96b78357d5697eea1809850aad0a8032995a
 SIZE (azooKey-azooKey_dictionary_storage-b96b78357d5697eea1809850aad0a8032995aa65_GH0.tar.gz) = 12451570
 SHA256 (azooKey-azooKey_emoji_dictionary_storage-eb15a8d1ea7c0688932d468024e62aa9c2d961c4_GH0.tar.gz) = ddaab6cedf80d18abd01ed398e47b5ad2f9597cae5f878e1bb906e041ace74fd
 SIZE (azooKey-azooKey_emoji_dictionary_storage-eb15a8d1ea7c0688932d468024e62aa9c2d961c4_GH0.tar.gz) = 965238
-SHA256 (7ka-hiira-llama.cpp-e5fd9d027fd9b89845ebe6c5919405966bd65112_GH0.tar.gz) = 1d8a3fba11c3c6121aa9bf4d4e32269a1070bb85bc2777afbdf567892c174457
-SIZE (7ka-hiira-llama.cpp-e5fd9d027fd9b89845ebe6c5919405966bd65112_GH0.tar.gz) = 40703101
+SHA256 (7ka-hiira-llama.cpp-47b0b9b08b7f4ad637ce08ac97bd5303f39a5f4a_GH0.tar.gz) = b60bdd9a1525b7a3f94402e8208d0c4f05189846e40d2079da55c98807257b1f
+SIZE (7ka-hiira-llama.cpp-47b0b9b08b7f4ad637ce08ac97bd5303f39a5f4a_GH0.tar.gz) = 40715556

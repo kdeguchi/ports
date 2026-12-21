@@ -1,5 +1,5 @@
 PORTNAME=	hazkey-community
-DISTVERSION=	0.2.52
+DISTVERSION=	0.2.53
 PORTREVISION=	0
 CATEGORIES=	japanese textproc
 MASTER_SITES=	https://kdeguchi.lsv.jp/download/:swiftpackages
@@ -94,7 +94,7 @@ GH_TUPLE=	presire:hazkey-address-dictionary:000d837e040dfa00ddc2e0a0007e9b25f081
 		presire:hazkey-engineering-dictionary:0026dfd56692c26d2c46e7c5058c4d803972d420:hazkey_engineering_dictionary/hazkey-engineering-dictionary \
 		azooKey:azooKey_dictionary_storage:b96b78357d5697eea1809850aad0a8032995aa65:azooKey_dictionary_storage/hazkey-server/azooKey_dictionary_storage \
 		azooKey:azooKey_emoji_dictionary_storage:eb15a8d1ea7c0688932d468024e62aa9c2d961c4:azooKey_emoji_dictionary_storage/hazkey-server/azooKey_emoji_dictionary_storage \
-		7ka-hiira:llama.cpp:e5fd9d027fd9b89845ebe6c5919405966bd65112:llama_cpp/hazkey-server/llama.cpp
+		7ka-hiira:llama.cpp:47b0b9b08b7f4ad637ce08ac97bd5303f39a5f4a:llama_cpp/hazkey-server/llama.cpp
 
 BINARY_ALIAS=	swift=${LOCALBASE}/swift6/usr/local/bin/swift
 
