@@ -9,8 +9,15 @@ MAINTAINER=	kdeguchi@sz.tokoha-u.ac.jp
 COMMENT?=	Custom extenstion of Hazkey input method
 WWW=		https://github.com/presire/hazkey-community
 
-LICENSE=	MIT
-LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE=	APACHE20 BSD2CLAUSE LGPL21+ MIT
+LICENSE_COMB=	multi
+LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
+LICENSE_DISTFILES_APACHE20=	${DISTFILE_swiftpackages}
+LICENSE_DISTFILES_BSD2CLAUSE=	${DISTFILE_swiftpackages}
+LICENSE_DISTFILES_LGPL21+ =	${DISTFILE_swiftpackages}
+LICENSE_DISTFILES_MIT=	${DISTFILE_DEFAULT} \
+			${DISTFILE_llama_cpp} \
+			${DISTFILE_swiftpackages}
 
 BUILD_HC_LIST?=	hazkey_community
 
@@ -22,6 +29,15 @@ BUILD_DEPENDS=	git:devel/git \
 LIB_DEPENDS=	libprotobuf-lite.so:devel/protobuf
 
 .if ${BUILD_HC_LIST:Mhazkey_community} == "hazkey_community"
+
+LICENSE+=	BSD3CLAUSE CC0-1.0 Unicode-3.0
+LICENSE_DISTFILES_APACHE20+=	${DISTFILE_azooKey_dictionary_storage} \
+				${DISTFILE_hazkey_engineering_dictionary}
+LICENSE_DISTFILES_BSD3CLAUSE=	${DISTFILE_azooKey_emoji_dictionary_storage} \
+				${DISTFILE_hazkey_engineering_dictionary}
+LICENSE_DISTFILES_CC0-1.0=	${DISTFILE_hazkey_engineering_dictionary}
+LICENSE_DISTFILES_MIT+=		${DISTFILE_azooKey_emoji_dictionary_storage}
+LICENSE_DISTFILES_Unicode-3.0=	${DISTFILE_azooKey_emoji_dictionary_storage}
 
 LIB_DEPENDS+=	libabsl_base.so:devel/abseil
 
